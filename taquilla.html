@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taquilla · Boletería Central</title>
+    <meta name="description" content="Cartelera de eventos y venta de boletas de Boletería Central.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/paginas/taquilla.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+    <a class="marca" href="index.html">Boletería<span>Central</span></a>
+    <nav class="menu" aria-label="Principal">
+        <a href="index.html">Cartelera</a>
+        <a href="mis-boletas.html" data-ver="con-sesion" hidden>Mis boletas</a>
+        <a href="taquilla.html" data-ver="TAQUILLA,ADMIN" hidden>Taquilla</a>
+        <a href="admin.html" data-ver="ADMIN" hidden>Eventos</a>
+    </nav>
+    <div class="cuenta">
+        <a class="boton boton-claro" href="ingresar.html" data-ver="sin-sesion">Ingresar</a>
+        <span id="quien" class="quien" data-ver="con-sesion" hidden></span>
+        <button id="salir" class="boton-texto" type="button" data-ver="con-sesion" hidden>Salir</button>
+    </div>
+</header>
+<div id="avisos" class="avisos" aria-live="polite"></div>
+<main id="contenido" class="pagina pagina-estrecha">
+    <section class="tarjeta-formulario">
+        <h1>Taquilla</h1>
+        <p>Escribe o pega el código de la boleta para dejar entrar a su dueño.</p>
+        <form id="formulario-taquilla" novalidate>
+            <div class="campo">
+                <label for="codigo">Código de la boleta</label>
+                <input id="codigo" name="codigo" type="text" class="entrada-codigo" autocomplete="off" spellcheck="false" required aria-describedby="error-codigo">
+                <p id="error-codigo" class="campo-error"></p>
+            </div>
+            <p class="error-general" role="alert"></p>
+            <button class="boton boton-ancho" type="submit">Validar entrada</button>
+        </form>
+    </section>
+    <section id="resultado" class="resultado" aria-live="polite" hidden></section>
+</main>
+<footer class="pie">
+    <p>Boletería Central, Bogotá</p>
+</footer>
+</body>
+</html>

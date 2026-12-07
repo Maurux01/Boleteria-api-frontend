@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear cuenta · Boletería Central</title>
+    <meta name="description" content="Cartelera de eventos y venta de boletas de Boletería Central.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/paginas/registro.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+    <a class="marca" href="index.html">Boletería<span>Central</span></a>
+    <nav class="menu" aria-label="Principal">
+        <a href="index.html">Cartelera</a>
+        <a href="mis-boletas.html" data-ver="con-sesion" hidden>Mis boletas</a>
+        <a href="taquilla.html" data-ver="TAQUILLA,ADMIN" hidden>Taquilla</a>
+        <a href="admin.html" data-ver="ADMIN" hidden>Eventos</a>
+    </nav>
+    <div class="cuenta">
+        <a class="boton boton-claro" href="ingresar.html" data-ver="sin-sesion">Ingresar</a>
+        <span id="quien" class="quien" data-ver="con-sesion" hidden></span>
+        <button id="salir" class="boton-texto" type="button" data-ver="con-sesion" hidden>Salir</button>
+    </div>
+</header>
+<div id="avisos" class="avisos" aria-live="polite"></div>
+<main id="contenido" class="pagina pagina-estrecha">
+    <section class="tarjeta-formulario">
+        <h1>Crear cuenta</h1>
+        <p>Solo te pedimos tres datos. Tu contraseña se guarda cifrada.</p>
+        <form id="formulario-registro" novalidate>
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="error-nombre">
+                <p id="error-nombre" class="campo-error"></p>
+            </div>
+            <div class="campo">
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="error-correo">
+                <p id="error-correo" class="campo-error"></p>
+            </div>
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ayuda-contrasena error-contrasena">
+                <p id="ayuda-contrasena" class="ayuda">Entre 8 y 72 caracteres.</p>
+                <p id="error-contrasena" class="campo-error"></p>
+            </div>
+            <p class="error-general" role="alert"></p>
+            <button class="boton boton-ancho" type="submit">Crear cuenta</button>
+        </form>
+        <p class="nota">¿Ya tienes cuenta? <a href="ingresar.html">Ingresa</a></p>
+    </section>
+</main>
+<footer class="pie">
+    <p>Boletería Central, Bogotá</p>
+</footer>
+</body>
+</html>

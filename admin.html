@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos · Boletería Central</title>
+    <meta name="description" content="Cartelera de eventos y venta de boletas de Boletería Central.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/paginas/admin.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+    <a class="marca" href="index.html">Boletería<span>Central</span></a>
+    <nav class="menu" aria-label="Principal">
+        <a href="index.html">Cartelera</a>
+        <a href="mis-boletas.html" data-ver="con-sesion" hidden>Mis boletas</a>
+        <a href="taquilla.html" data-ver="TAQUILLA,ADMIN" hidden>Taquilla</a>
+        <a href="admin.html" data-ver="ADMIN" hidden>Eventos</a>
+    </nav>
+    <div class="cuenta">
+        <a class="boton boton-claro" href="ingresar.html" data-ver="sin-sesion">Ingresar</a>
+        <span id="quien" class="quien" data-ver="con-sesion" hidden></span>
+        <button id="salir" class="boton-texto" type="button" data-ver="con-sesion" hidden>Salir</button>
+    </div>
+</header>
+<div id="avisos" class="avisos" aria-live="polite"></div>
+<main id="contenido" class="pagina pagina-admin">
+    <section class="titular">
+        <h1>Eventos</h1>
+        <p>Lo que publiques aquí aparece de inmediato en la cartelera.</p>
+    </section>
+    <div class="admin">
+        <section class="tarjeta-formulario">
+            <h2 id="titulo-formulario">Nuevo evento</h2>
+            <form id="formulario-evento" novalidate>
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" maxlength="80" required aria-describedby="error-nombre">
+                    <p id="error-nombre" class="campo-error"></p>
+                </div>
+                <div class="campo">
+                    <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+                    <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" aria-describedby="error-descripcion"></textarea>
+                    <p id="error-descripcion" class="campo-error"></p>
+                </div>
+                <div class="campo">
+                    <label for="lugar">Lugar</label>
+                    <input id="lugar" name="lugar" type="text" required aria-describedby="error-lugar">
+                    <p id="error-lugar" class="campo-error"></p>
+                </div>
+                <div class="campo">
+                    <label for="fecha">Fecha y hora</label>
+                    <input id="fecha" name="fecha" type="datetime-local" required aria-describedby="error-fecha">
+                    <p id="error-fecha" class="campo-error"></p>
+                </div>
+                <div class="campos-dobles">
+                    <div class="campo">
+                        <label for="precio">Precio en pesos</label>
+                        <input id="precio" name="precio" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="ayuda-precio error-precio">
+                        <p id="ayuda-precio" class="ayuda">0 si la entrada es libre.</p>
+                        <p id="error-precio" class="campo-error"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="aforo">Aforo</label>
+                        <input id="aforo" name="aforo" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="error-aforo">
+                        <p id="error-aforo" class="campo-error"></p>
+                    </div>
+                </div>
+                <p class="error-general" role="alert"></p>
+                <div class="acciones">
+                    <button id="cancelar-edicion" class="boton-texto" type="button" hidden>Cancelar edición</button>
+                    <button id="guardar-evento" class="boton" type="submit">Publicar evento</button>
+                </div>
+            </form>
+        </section>
+        <section>
+            <h2>Publicados</h2>
+            <p id="estado-eventos" class="estado" role="status">Cargando eventos…</p>
+            <ul id="lista-eventos" class="lista-admin"></ul>
+        </section>
+    </div>
+
+    <dialog id="confirmar-eliminar" class="dialogo" aria-labelledby="titulo-eliminar">
+        <form method="dialog">
+            <h2 id="titulo-eliminar">Eliminar evento</h2>
+            <p id="resumen-eliminar"></p>
+            <div class="acciones">
+                <button class="boton-texto" value="cancelar">Cancelar</button>
+                <button class="boton boton-peligro" value="eliminar">Eliminar evento</button>
+            </div>
+        </form>
+    </dialog>
+</main>
+<footer class="pie">
+    <p>Boletería Central, Bogotá</p>
+</footer>
+</body>
+</html>
